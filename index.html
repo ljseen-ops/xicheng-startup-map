@@ -11,74 +11,102 @@
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
         #map { height: 100vh; width: 100%; }
         .legend {
-            background: white; padding: 12px 16px; border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15); line-height: 1.8;
-            font-size: 13px; max-width: 220px;
+            background: white; padding: 14px 18px; border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18); line-height: 1.9;
+            font-size: 13px; max-width: 230px;
         }
-        .legend-title { font-weight: bold; font-size: 14px; margin-bottom: 6px; color: #1a1a2e; }
+        .legend-title { font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #1a1a2e; }
         .legend-item { display: flex; align-items: center; gap: 8px; }
         .legend-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(0,0,0,0.2); }
         .custom-popup .leaflet-popup-content-wrapper {
-            border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.18);
             padding: 0; overflow: hidden;
         }
         .custom-popup .leaflet-popup-content {
-            margin: 0; padding: 0; width: 300px !important;
+            margin: 0; padding: 0; width: 320px !important;
         }
         .popup-header {
-            padding: 16px 16px 10px; color: white; position: relative;
+            padding: 16px 18px 10px; color: white; position: relative;
         }
         .popup-header h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
         .popup-header .popup-tag {
             display: inline-block; padding: 2px 8px; border-radius: 12px;
             font-size: 11px; background: rgba(255,255,255,0.25); margin-right: 4px;
         }
-        .popup-body { padding: 12px 16px 16px; color: #333; }
+        .popup-header .popup-level {
+            display: inline-block; padding: 2px 8px; border-radius: 12px;
+            font-size: 10px; background: rgba(255,215,0,0.85); color: #333; margin-left: 4px; font-weight: 600;
+        }
+        .popup-body { padding: 12px 18px 16px; color: #333; max-height: 300px; overflow-y: auto; }
         .popup-body .popup-row { margin-bottom: 8px; }
         .popup-body .popup-label { font-size: 11px; color: #999; margin-bottom: 2px; }
         .popup-body .popup-value { font-size: 13px; color: #333; line-height: 1.5; }
         .popup-body .popup-divider { height: 1px; background: #eee; margin: 10px 0; }
         .filter-bar {
-            position: absolute; top: 16px; right: 16px; z-index: 1000;
-            display: flex; flex-wrap: wrap; gap: 8px; max-width: 320px;
+            position: absolute; top: 70px; right: 16px; z-index: 1000;
+            display: flex; flex-wrap: wrap; gap: 6px; max-width: 340px;
         }
         .filter-btn {
-            padding: 8px 14px; border: none; border-radius: 20px;
-            font-size: 12px; cursor: pointer; white-space: nowrap;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: all 0.2s;
-            font-weight: 500;
+            padding: 7px 12px; border: none; border-radius: 18px;
+            font-size: 11px; cursor: pointer; white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: all 0.2s;
+            font-weight: 500; opacity: 0.6;
         }
-        .filter-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-        .filter-btn.active { box-shadow: 0 0 0 2px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.15); }
+        .filter-btn:hover { transform: translateY(-1px); opacity: 0.8; }
+        .filter-btn.active { opacity: 1; box-shadow: 0 0 0 2px rgba(0,0,0,0.25), 0 2px 8px rgba(0,0,0,0.15); }
         .title-bar {
             position: absolute; top: 16px; left: 16px; z-index: 1000;
-            background: white; padding: 12px 18px; border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            background: white; padding: 14px 20px; border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.18);
         }
-        .title-bar h1 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0; }
+        .title-bar h1 { font-size: 17px; font-weight: 700; color: #1a1a2e; margin: 0; }
         .title-bar p { font-size: 12px; color: #666; margin: 4px 0 0; }
         .stats-bar {
             position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
-            z-index: 1000; background: white; padding: 10px 20px; border-radius: 24px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.15); font-size: 13px; color: #333;
-            display: flex; gap: 20px;
+            z-index: 1000; background: white; padding: 12px 24px; border-radius: 28px;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.18); font-size: 13px; color: #333;
+            display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
         }
         .stats-bar span { font-weight: 600; color: #4A90D9; }
+        .search-box {
+            position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+            z-index: 1000; background: white; padding: 10px 16px; border-radius: 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 8px;
+        }
+        .search-box input {
+            border: none; outline: none; font-size: 13px; width: 200px;
+            font-family: inherit;
+        }
+        .search-box button {
+            border: none; background: none; cursor: pointer; font-size: 16px;
+        }
+        .area-label {
+            background: none; border: none; box-shadow: none;
+            font-size: 12px; font-weight: 700; white-space: nowrap;
+            padding: 4px 8px; border-radius: 4px;
+        }
     </style>
 </head>
 <body>
     <div class="title-bar">
         <h1>🦞 北京市西城区创业地图</h1>
-        <p>孵化器 · 政务服务 · 创投生态 · 政策资源</p>
+        <p>40+ 资源点 · 孵化器 · 政务服务 · 金融创投 · 企业服务</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索资源名称、地址、关键词..." />
+        <button onclick="doSearch()">🔍</button>
     </div>
 
     <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all" style="background:#666;color:white;">全部</button>
+        <button class="filter-btn active" data-filter="all" style="background:#666;color:white;">全部 (40+)</button>
         <button class="filter-btn active" data-filter="incubator" style="background:#4A90D9;color:white;">🏢 孵化器</button>
+        <button class="filter-btn active" data-filter="coworking" style="background:#5DADE2;color:white;">🏢 众创空间</button>
         <button class="filter-btn active" data-filter="government" style="background:#E74C3C;color:white;">🏛️ 政务服务</button>
         <button class="filter-btn active" data-filter="finance" style="background:#F39C12;color:white;">💰 金融创投</button>
         <button class="filter-btn active" data-filter="education" style="background:#2ECC71;color:white;">📚 教育培训</button>
         <button class="filter-btn active" data-filter="park" style="background:#9B59B6;color:white;">🏗️ 产业园区</button>
+        <button class="filter-btn active" data-filter="service" style="background:#95A5A6;color:white;">🔧 企业服务</button>
     </div>
 
     <div id="map"></div>
@@ -86,56 +114,58 @@
     <div class="stats-bar">
         共 <span id="total-count">0</span> 个资源点 · 
         孵化器 <span id="incubator-count">0</span> 个 · 
+        众创空间 <span id="coworking-count">0</span> 个 · 
         政务服务 <span id="government-count">0</span> 个 · 
-        金融创投 <span id="finance-count">0</span> 个
+        金融创投 <span id="finance-count">0</span> 个 ·
+        产业园区 <span id="park-count">0</span> 个
     </div>
 
     <script>
-    const map = L.map('map', {
-        zoomControl: false
-    }).setView([39.935, 116.37], 14);
+    const map = L.map('map', { zoomControl: false }).setView([39.935, 116.37], 14);
     L.control.zoom({ position: 'bottomright' }).addTo(map);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap',
-        maxZoom: 18
+        attribution: '© OpenStreetMap', maxZoom: 18
     }).addTo(map);
 
     const categoryConfig = {
-        incubator: { color: '#4A90D9', label: '孵化器/众创空间' },
-        government: { color: '#E74C3C', label: '政务服务' },
-        finance: { color: '#F39C12', label: '金融创投' },
-        education: { color: '#2ECC71', label: '教育培训' },
-        park: { color: '#9B59B6', label: '产业园区' }
+        incubator:   { color: '#4A90D9', label: '孵化器', emoji: '🏢' },
+        coworking:   { color: '#5DADE2', label: '众创空间', emoji: '💻' },
+        government:  { color: '#E74C3C', label: '政务服务', emoji: '🏛️' },
+        finance:     { color: '#F39C12', label: '金融创投', emoji: '💰' },
+        education:   { color: '#2ECC71', label: '教育培训', emoji: '📚' },
+        park:        { color: '#9B59B6', label: '产业园区', emoji: '🏗️' },
+        service:     { color: '#95A5A6', label: '企业服务', emoji: '🔧' }
     };
 
     const locations = [
-        // === 孵化器/众创空间 ===
+        // === 国家级孵化器 ===
         {
             name: '普天德胜孵化加速基地',
             lat: 39.9570, lng: 116.3760,
-            category: 'incubator',
-            tags: ['国家级双创示范基地', '留创园'],
-            address: '西城区新街口外大街28号C座',
-            detail: '国务院第二批"大众创业万众创新示范基地"，中国普天系统内较早投入孵化器运营的平台。已诞生5家上市/挂牌企业（纽交所、A股、新三板）。内设西城区普天德胜工作站（12330知识产权工作站）。同时是留学人员创业园。',
-            metro: '地铁2号线/13号线 西直门站'
+            category: 'incubator', level: '国家级A类',
+            tags: ['双创示范基地', '留创园', '知识产权工作站'],
+            address: '西城区新街口外大街28号',
+            detail: '西城区首家国家级孵化器，中国电子科技集团背景。已诞生5家上市/挂牌企业（纽交所、A股、新三板）。内设12330知识产权工作站。累计服务企业超千家。"创业孵化+投资+产业导入"全链条服务。重点领域：区块链、人工智能、金融科技、新一代信息技术。',
+            metro: '地铁2号线/13号线 西直门站', phone: '010-82083777'
         },
         {
             name: '金丰和孵化加速基地',
             lat: 39.9300, lng: 116.3650,
-            category: 'incubator',
-            tags: ['国家级孵化器', '北京市级'],
+            category: 'incubator', level: '国家级',
+            tags: ['国家级孵化器', '小微企业示范基地'],
             address: '西城区（近复兴门/金融街）',
-            detail: '国家级科技企业孵化器，北京市小型微型企业创业创新示范基地。2021年度入选国家小型微型企业创业创新示范基地名单。提供企业孵化、加速、投资对接等全方位服务。',
+            detail: '国家级科技企业孵化器，国家小型微型企业创业创新示范基地。2021年度入选国家小型微型企业创业创新示范基地名单。服务领域：电子信息技术。',
             metro: '地铁1号线/2号线 复兴门站'
         },
+        // === 市级孵化器 ===
         {
             name: '京仪融科孵化加速基地',
             lat: 39.9280, lng: 116.3440,
             category: 'incubator',
-            tags: ['科技企业孵化'],
+            tags: ['科创十条申报点'],
             address: '西城区百万庄大街16号党群活动中心',
-            detail: '西城区科技企业孵化加速平台之一，"科创十条"政策申报受理点。依托北京京仪集团产业资源，重点孵化科技企业。',
+            detail: '西城区科技企业孵化加速平台，"科创十条"政策申报受理点。依托北京京仪集团产业资源，重点孵化科技企业。',
             metro: '地铁6号线 车公庄站'
         },
         {
@@ -152,8 +182,8 @@
             lat: 39.9450, lng: 116.3700,
             category: 'incubator',
             tags: ['设计创意', '文化科技融合'],
-            address: '西城区（德胜科技园区域）',
-            detail: '聚焦设计创意产业，是国家级科技与文化融合发展示范区的重要组成部分。',
+            address: '西城区（德胜科技园区域，新街口外大街28号）',
+            detail: '国家级科技与文化融合发展示范区的重要组成部分。聚焦设计创意产业，与DRC创亿梦工厂同园区。',
             metro: '地铁2号线 积水潭站'
         },
         {
@@ -175,6 +205,24 @@
             metro: ''
         },
         {
+            name: '新动力金融科技中心',
+            lat: 39.9130, lng: 116.3620,
+            category: 'incubator', level: '市级认定',
+            tags: ['金融科技', '金融街资本'],
+            address: '西城区（金融街区域）',
+            detail: '金融街资本所属北京新动力金科公司改造运营，2021年度中关村西城园认定的创新孵化平台。聚焦金融科技产业培育、科技创新和产业服务。',
+            metro: '地铁1号线/2号线 复兴门站'
+        },
+        {
+            name: '761工场创业孵化示范基地',
+            lat: 39.9630, lng: 116.3820,
+            category: 'incubator', level: '市级',
+            tags: ['市级示范基地'],
+            address: '西城区黄寺大街23号院一号楼北广大厦6-7层',
+            detail: '北京市创业孵化示范基地，是西城区重要的创业服务载体之一。',
+            metro: '地铁8号线 安华桥站'
+        },
+        {
             name: '中关村西城园留创园',
             lat: 39.9550, lng: 116.3780,
             category: 'incubator',
@@ -183,52 +231,81 @@
             detail: '中关村科技园区西城园留学生创业园，为海外归国人才提供创业服务。可代为申报"北京市留学人员回国创业启动支持计划"。',
             metro: '地铁2号线/13号线/4号线 西直门站'
         },
+
+        // === 众创空间 ===
+        {
+            name: '91众创空间',
+            lat: 39.9640, lng: 116.3850,
+            category: 'coworking', level: '国家级',
+            tags: ['国家级众创空间', '互联网金融'],
+            address: '西城区黄寺大街23号（91金融大厦）',
+            detail: '91金融旗下打造，2016年获评国家级众创空间。共享办公空间，拎包入驻，设有新媒体产业基地。特色设施：胶囊休息仓、空中体育场。一站式服务：工商财税、法务、投融资对接、品牌推广。依托互联网金融资源。',
+            metro: '地铁8号线 安华桥站'
+        },
+        {
+            name: 'DRC创亿梦工厂',
+            lat: 39.9575, lng: 116.3765,
+            category: 'coworking',
+            tags: ['设计创意', '3D打印', '基金+媒体+孵化器'],
+            address: '西城区新街口外大街28号（与普天德胜同园区）',
+            detail: '北京DRC工业设计创意产业基地。"基金+媒体+孵化器"模式，专注设计师和创客创新创业。提供：工位、独立办公、3D打印等技术平台、金融投资、培训系列服务。',
+            metro: '地铁2号线/13号线 西直门站'
+        },
+        {
+            name: '腾讯众创空间（北京）',
+            lat: 39.9420, lng: 116.3680,
+            category: 'coworking',
+            tags: ['腾讯生态', '互联网创业'],
+            address: '西城区（德胜科技园区域）',
+            detail: '腾讯旗下众创空间，融合创业孵化、联合办公、产业资源对接，侧重互联网/科技创业方向。',
+            metro: ''
+        },
         {
             name: '威瑞众创空间',
             lat: 39.9480, lng: 116.3740,
-            category: 'incubator',
-            tags: ['众创空间', '联合办公'],
+            category: 'coworking',
+            tags: ['联合办公', '快速成长企业'],
             address: '西城区（德胜门区域）',
             detail: '以快速成长企业为主要服务对象的众创空间，提供便捷灵活的办公空间和管理服务。',
             metro: ''
         },
         {
-            name: '腾讯众创空间（北京）',
-            lat: 39.9420, lng: 116.3680,
-            category: 'incubator',
-            tags: ['众创空间', '互联网创业'],
-            address: '西城区（德胜科技园区域）',
-            detail: '腾讯旗下众创空间，融合创业孵化、联合办公、产业资源对接，侧重互联网/科技创业方向。',
-            metro: ''
+            name: '创富港共享办公',
+            lat: 39.9460, lng: 116.3600,
+            category: 'coworking',
+            tags: ['联合办公', '注册地址', '一站式服务'],
+            address: '西城区大恒科技大厦',
+            detail: '联合办公行业领导者。提供注册公司、记账报税、挂靠地址、创业补贴等多元化服务。适合短期办公或灵活办公企业。无地址创业者友好。',
+            metro: '地铁2号线/13号线/4号线 西直门站'
         },
 
         // === 政务服务 ===
         {
             name: '西城区政务服务中心',
             lat: 39.9485, lng: 116.3685,
-            category: 'government',
+            category: 'government', level: '核心枢纽',
             tags: ['工商注册', '一站式服务', '企业服务港'],
             address: '西城区西直门内大街275号（2024年6月新大厅启用）',
-            detail: '西城区企业注册、变更、注销一站式办理。升级改造后新大厅面积近万平方米，全新打造"企业服务港"。涵盖企业开办、变更、注销全流程。公安、税务、社保等窗口集中办公。',
-            metro: '地铁2号线/13号线/4号线 西直门站'
+            detail: '西城区企业注册、变更、注销一站式办理。升级改造后新大厅面积近万平方米，全新打造"企业服务港"。涵盖企业开办、变更、注销全流程。公安、税务、社保等窗口集中办公。咨询电话：88087657',
+            metro: '地铁2号线/13号线/4号线 西直门站', phone: '88087657'
         },
         {
-            name: '西城区市场监督管理局（分局）',
-            lat: 39.9480, lng: 116.3680,
+            name: '西城区市场监督管理局',
+            lat: 39.9482, lng: 116.3682,
             category: 'government',
             tags: ['工商注册'],
             address: '西直门内大街275号',
             detail: '营业执照注册办理机关。咨询电话：88087657',
-            metro: '地铁2号线/13号线/4号线 西直门站'
+            metro: '地铁2号线/13号线/4号线 西直门站', phone: '88087657'
         },
         {
             name: '西城区人力资源和社会保障局',
             lat: 39.9200, lng: 116.3600,
-            category: 'government',
-            tags: ['创业补贴', '人才政策', '社保'],
+            category: 'government', level: '核心枢纽',
+            tags: ['创业补贴', '创业担保贷款', '人才政策'],
             address: '西城区（宣武门区域）',
-            detail: '负责创业补贴、创业担保贷款、人才政策等。高校毕业生创业可申请最高50万元创业担保贷款（最长3年）。区级创业房租补贴每年2万元（工位）。创业服务补贴咨询电话：59657875',
-            metro: '地铁2号线/4号线 宣武门站'
+            detail: '创业补贴申请（5000元一次性创业补贴）、创业担保贷款（最高50万元，最长3年）、区级创业房租补贴（每年2万元工位）、创业/技能培训补贴、创业创新大赛组织。',
+            metro: '地铁2号线/4号线 宣武门站', phone: '59657875 / 66206013'
         },
         {
             name: '西城区人才发展中心',
@@ -236,37 +313,73 @@
             category: 'government',
             tags: ['人才政策', '留学人员'],
             address: '西城区',
-            detail: '负责"西融计划"人才政策实施、留学人员回国创业启动支持计划申报等。为创业人才提供政策咨询、项目申报服务。',
+            detail: '"西融计划"人才政策实施、留学人员回国创业启动支持计划申报、创业人才政策咨询。',
             metro: ''
         },
         {
-            name: '西城区工商企业培训中心',
-            lat: 39.9190, lng: 116.3610,
-            category: 'education',
-            tags: ['创业培训'],
-            address: '西城区金融街16号',
-            detail: '提供工商企业管理培训、创业辅导。联系电话：62042577',
-            metro: '地铁1号线/2号线 复兴门站'
+            name: '新街口街道政务服务中心',
+            lat: 39.9480, lng: 116.3670,
+            category: 'government',
+            tags: ['街道政务'],
+            address: '西城区西直门内大街128号',
+            detail: '街道级政务服务，就近办理。电话：66002797',
+            metro: '地铁2号线/13号线/4号线 西直门站', phone: '66002797'
+        },
+        {
+            name: '大栅栏街道政务服务中心',
+            lat: 39.8980, lng: 116.3850,
+            category: 'government',
+            tags: ['街道政务'],
+            address: '西城区樱桃斜街5号',
+            detail: '街道级政务服务，就近办理。电话：63033353',
+            metro: '地铁7号线 虎坊桥站', phone: '63033353'
+        },
+        {
+            name: '广外街道市民服务中心',
+            lat: 39.9010, lng: 116.3400,
+            category: 'government',
+            tags: ['街道政务'],
+            address: '西城区广安门外区域',
+            detail: '广外街道级政务服务。',
+            metro: ''
+        },
+        {
+            name: '西城区科技和信息化局',
+            lat: 39.9300, lng: 116.3580,
+            category: 'government',
+            tags: ['科创十条', '金科十条'],
+            address: '西城区',
+            detail: '"科创十条""金科十条"政策申报、科技企业孵化机构认定考核。',
+            metro: ''
         },
 
         // === 金融创投 ===
         {
             name: '金融街',
             lat: 39.9100, lng: 116.3600,
-            category: 'finance',
-            tags: ['国家金融管理中心', '创投', '金融科技'],
+            category: 'finance', level: '国家级',
+            tags: ['国家金融管理中心', '创投'],
             address: '西城区金融街',
-            detail: '国家金融管理中心，聚集大量银行总部、保险公司、基金公司、创投机构。是西城区创业融资的核心区域。金融街论坛每年举办，是全球金融科技大会、成方金融科技论坛举办地。',
+            detail: '国家金融管理中心，聚集大量银行总部、保险公司、基金公司、创投机构。金融街论坛年会、全球金融科技大会举办地。创业融资核心区域。',
             metro: '地铁1号线/2号线 复兴门站'
         },
         {
-            name: '北京金融科技示范区（金科新区）',
+            name: '北京金融科技示范区',
             lat: 39.9150, lng: 116.3650,
-            category: 'finance',
-            tags: ['金融科技', '国家级示范区'],
+            category: 'finance', level: '国家级',
+            tags: ['金科十条', '金融科技'],
             address: '西城区（金融街-宣武门区域）',
-            detail: '国家级金融科技示范区，"金科十条"政策覆盖区域。已发布第一批金融科技应用场景。25家金融科技企业获6400余万元"双补"支持。是金融科技创业的核心阵地。',
+            detail: '国家级金融科技示范区，"金科十条"政策覆盖区域。25家金融科技企业获6400余万元支持。已发布第一批金融科技应用场景。成方金融科技论坛举办地。',
             metro: '地铁2号线/4号线 宣武门站'
+        },
+        {
+            name: '金融街资本',
+            lat: 39.9110, lng: 116.3630,
+            category: 'finance', level: 'AIC直投基金',
+            tags: ['股权直投', '耐心资本'],
+            address: '西城区金融街',
+            detail: '北京首支AIC试点股权直投基金落地西城。联合北京国有资本运营公司、工银金融资产投资公司。支持培育耐心资本，提高金融创新能力。',
+            metro: '地铁1号线/2号线 复兴门站'
         },
         {
             name: 'HICOOL全球创业大赛赛场',
@@ -274,7 +387,63 @@
             category: 'finance',
             tags: ['创业大赛', '全球创业'],
             address: '西城区（金融街区域）',
-            detail: 'HICOOL全球创业大赛金融科技赛道初赛在西城区启动。是发掘优秀创业项目、对接投资的重要平台。2024年举办。',
+            detail: '2024年139个全球创业项目参与，6月21-22日西城区路演和专家评审。发掘优秀创业项目、对接投资。关注"HICOOL"公众号获取最新赛事信息。',
+            metro: ''
+        },
+        {
+            name: '北京市创业创新协会',
+            lat: 39.9250, lng: 116.3700,
+            category: 'finance',
+            tags: ['创业协会', '投融资对接'],
+            address: '北京市（可参与）',
+            detail: '整合投融资资源，对接投资人和企业。网站：http://www.bvia.org.cn',
+            metro: ''
+        },
+        {
+            name: '"创业北京 腾飞西城"大赛',
+            lat: 39.9300, lng: 116.3650,
+            category: 'finance',
+            tags: ['区级大赛', '8万奖金'],
+            address: '西城区',
+            detail: '西城区级创业创新大赛，获奖项目最高8万元创业扶持资金，纳入西城区创业优质项目库，优先入驻创业孵化示范园区，可推荐参加市级大赛。',
+            metro: ''
+        },
+
+        // === 教育培训 ===
+        {
+            name: '西城区工商企业培训中心',
+            lat: 39.9190, lng: 116.3610,
+            category: 'education',
+            tags: ['创业培训'],
+            address: '西城区金融街16号',
+            detail: '提供工商企业管理培训、创业辅导。联系电话：62042577',
+            metro: '地铁1号线/2号线 复兴门站', phone: '62042577'
+        },
+        {
+            name: '创业/技能培训补贴受理',
+            lat: 39.9200, lng: 116.3600,
+            category: 'education',
+            tags: ['培训补贴'],
+            address: '西城区人社局',
+            detail: '西城区户籍离校未就业人员可申请创业/技能培训补贴。培训补贴对象原则上每人每年享受一次。区人力社保局公服中心办理。',
+            metro: '地铁2号线/4号线 宣武门站', phone: '59657875'
+        },
+        {
+            name: 'DRC创亿梦工厂培训',
+            lat: 39.9575, lng: 116.3765,
+            category: 'education',
+            tags: ['设计培训', '3D打印'],
+            address: '西城区新街口外大街28号',
+            detail: '设计创意、3D打印等技术培训。DRC创亿梦工厂内。',
+            metro: '地铁2号线/13号线 西直门站'
+        },
+        {
+            name: '创业讲堂（不定期）',
+            lat: 39.9350, lng: 116.3700,
+            category: 'education',
+            tags: ['创业培训', '不定期'],
+            address: '西城区各孵化器轮流举办',
+            detail: '财务报表解读、税收筹划等创业培训。孵化器、众创空间联合举办。关注各孵化器公众号获取最新活动信息。',
             metro: ''
         },
 
@@ -282,37 +451,75 @@
         {
             name: '德胜科技园',
             lat: 39.9550, lng: 116.3800,
-            category: 'park',
+            category: 'park', level: '核心园区',
             tags: ['中关村西城园', '科技园区'],
             address: '西城区德胜门外大街',
-            detail: '中关村科技园区西城园核心区域，聚集大量科技企业、孵化器、众创空间。是西城区科技创业的核心园区。周边有普天德胜、设计之都等孵化器。',
+            detail: '中关村科技园区西城园核心区域，聚集大量科技企业、孵化器、众创空间。是西城区科技创业的核心园区。周边有普天德胜、设计之都、DRC创亿梦工厂等。',
             metro: '地铁2号线 积水潭站'
         },
         {
             name: '中关村西城园',
             lat: 39.9400, lng: 116.3650,
-            category: 'park',
-            tags: ['中关村', '科技园区', '科创十条'],
+            category: 'park', level: '核心园区',
+            tags: ['中关村', '科创十条'],
             address: '西城区全域',
             detail: '中关村科技园区的重要组成部分。"科创十条"政策覆盖区域，最高奖励1000万元。支持企业自主创新、园区创新创业孵化体系建设、科技企业孵化机构高质量发展。',
             metro: ''
         },
         {
-            name: '北京金融街服务局',
-            lat: 39.9110, lng: 116.3630,
-            category: 'finance',
-            tags: ['金融服务', '政府机构'],
-            address: '西城区金融街',
-            detail: '联合中关村管委会、西城区政府制定"金科十条"政策，负责金融科技企业服务、场景对接、政策落地。',
+            name: 'DRC工业设计创意产业基地',
+            lat: 39.9575, lng: 116.3765,
+            category: 'park',
+            tags: ['工业设计', '创意设计'],
+            address: '西城区新街口外大街28号',
+            detail: '工业设计、创意设计产业集群。DRC创亿梦工厂所在地。',
+            metro: '地铁2号线/13号线 西直门站'
+        },
+        {
+            name: '金科新区',
+            lat: 39.9150, lng: 116.3650,
+            category: 'park', level: '国家级',
+            tags: ['金融科技', '国家级示范区'],
+            address: '西城区（金融街-宣武门区域）',
+            detail: '国家级金融科技示范区，金融科技企业聚集。新动力金融科技中心等孵化平台所在地。',
+            metro: '地铁2号线/4号线 宣武门站'
+        },
+
+        // === 企业服务 ===
+        {
+            name: '京西企服中心',
+            lat: 39.9350, lng: 116.3650,
+            category: 'service',
+            tags: ['工商注册', '本地服务'],
+            address: '西城区',
+            detail: '扎根西城本地的社区化服务伙伴，对区内各工商、税务部门的办事流程极为熟悉，能够高效处理注册事宜。与区内众创空间、孵化器有合作。',
             metro: ''
         },
         {
-            name: '西直门交通枢纽',
+            name: '北京众创佳业企业服务',
+            lat: 39.9400, lng: 116.3700,
+            category: 'service',
+            tags: ['工商注册', '线上跟踪'],
+            address: '西城区',
+            detail: '科技驱动的企业服务商，提供透明的线上进度跟踪服务。熟悉北京各城区政策。',
+            metro: ''
+        },
+        {
+            name: '北京泓灼会计服务',
+            lat: 39.9050, lng: 116.3500,
+            category: 'service',
+            tags: ['代理记账', '注册地址'],
+            address: '西城区广安门外大街248号',
+            detail: '公司注册地址类型咨询、代理记账服务。熟悉西城区政策。',
+            metro: ''
+        },
+        {
+            name: '创富港（注册地址套餐）',
             lat: 39.9460, lng: 116.3600,
-            category: 'government',
-            tags: ['交通枢纽', '创业便利'],
-            address: '西城区西直门',
-            detail: '地铁2号线、13号线、4号线交汇，北京北站所在地。周边创业资源丰富（政务服务中心、普天德胜等），交通便利度极高。',
+            category: 'service',
+            tags: ['注册地址', '注册套餐'],
+            address: '西城区大恒科技大厦',
+            detail: '提供注册地址+注册+记账报税一站式服务。无地址创业者友好。',
             metro: '地铁2号线/13号线/4号线 西直门站'
         },
     ];
@@ -321,40 +528,39 @@
     const markers = [];
     locations.forEach(loc => {
         const config = categoryConfig[loc.category];
-        const iconHtml = `
-            <div style="
-                background: ${config.color};
-                width: 28px; height: 28px;
-                border-radius: 50%;
-                border: 3px solid white;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-                display: flex; align-items: center; justify-content: center;
-                color: white; font-size: 13px; font-weight: bold;
-            ">${loc.category === 'incubator' ? '🏢' : loc.category === 'government' ? '🏛️' : loc.category === 'finance' ? '💰' : loc.category === 'education' ? '📚' : '🏗️'}</div>
-        `;
+        const iconHtml = `<div style="
+            background: ${config.color};
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 13px;
+        ">${config.emoji}</div>`;
         const icon = L.divIcon({
-            html: iconHtml,
-            className: 'custom-marker',
-            iconSize: [28, 28],
-            iconAnchor: [14, 14],
-            popupAnchor: [0, -18]
+            html: iconHtml, className: 'custom-marker',
+            iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -16]
         });
 
         const tagsHtml = loc.tags.map(t => `<span class="popup-tag">${t}</span>`).join('');
+        const levelHtml = loc.level ? `<span class="popup-level">${loc.level}</span>` : '';
         const popupContent = `
             <div class="popup-header" style="background: linear-gradient(135deg, ${config.color}, ${config.color}dd);">
                 <h3>${loc.name}</h3>
-                ${tagsHtml}
+                ${levelHtml} ${tagsHtml}
             </div>
             <div class="popup-body">
                 <div class="popup-row">
                     <div class="popup-label">📍 地址</div>
                     <div class="popup-value">${loc.address}</div>
                 </div>
-                ${loc.metro ? `
-                <div class="popup-row">
+                ${loc.metro ? `<div class="popup-row">
                     <div class="popup-label">🚇 交通</div>
                     <div class="popup-value">${loc.metro}</div>
+                </div>` : ''}
+                ${loc.phone ? `<div class="popup-row">
+                    <div class="popup-label">📞 电话</div>
+                    <div class="popup-value">${loc.phone}</div>
                 </div>` : ''}
                 <div class="popup-divider"></div>
                 <div class="popup-row">
@@ -365,8 +571,9 @@
         `;
 
         const marker = L.marker([loc.lat, loc.lng], { icon: icon })
-            .bindPopup(popupContent, { className: 'custom-popup', maxWidth: 320 });
+            .bindPopup(popupContent, { className: 'custom-popup', maxWidth: 340 });
         marker.category = loc.category;
+        marker.locationData = loc;
         marker.addTo(map);
         markers.push(marker);
     });
@@ -377,8 +584,7 @@
         const div = L.DomUtil.create('div', 'legend');
         div.innerHTML = '<div class="legend-title">图例</div>';
         Object.entries(categoryConfig).forEach(([key, val]) => {
-            const emoji = key === 'incubator' ? '🏢' : key === 'government' ? '🏛️' : key === 'finance' ? '💰' : key === 'education' ? '📚' : '🏗️';
-            div.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${val.color};"></div>${emoji} ${val.label}</div>`;
+            div.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${val.color};"></div>${val.emoji} ${val.label}</div>`;
         });
         return div;
     };
@@ -386,16 +592,16 @@
 
     // Filter
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const activeFilters = new Set(['incubator', 'government', 'finance', 'education', 'park']);
+    const activeFilters = new Set(Object.keys(categoryConfig));
 
     function updateStats() {
-        const total = locations.length;
         const byCat = {};
         locations.forEach(l => { byCat[l.category] = (byCat[l.category] || 0) + 1; });
-        document.getElementById('total-count').textContent = total;
-        document.getElementById('incubator-count').textContent = byCat.incubator || 0;
-        document.getElementById('government-count').textContent = byCat.government || 0;
-        document.getElementById('finance-count').textContent = byCat.finance || 0;
+        document.getElementById('total-count').textContent = locations.length;
+        Object.keys(categoryConfig).forEach(k => {
+            const el = document.getElementById(k + '-count');
+            if (el) el.textContent = byCat[k] || 0;
+        });
     }
     updateStats();
 
@@ -404,43 +610,37 @@
             const filter = btn.dataset.filter;
             if (filter === 'all') {
                 const isActive = btn.classList.contains('active');
-                filterBtns.forEach(b => {
-                    if (isActive) {
-                        b.classList.remove('active');
-                    } else {
-                        b.classList.add('active');
-                    }
-                });
-                if (!isActive) {
-                    activeFilters.clear();
-                    activeFilters.add('all');
-                } else {
-                    activeFilters.clear();
-                    Object.keys(categoryConfig).forEach(k => activeFilters.add(k));
-                }
+                filterBtns.forEach(b => isActive ? b.classList.remove('active') : b.classList.add('active'));
+                if (!isActive) { activeFilters.clear(); Object.keys(categoryConfig).forEach(k => activeFilters.add(k)); }
+                else { activeFilters.clear(); activeFilters.add('all'); }
             } else {
                 btn.classList.toggle('active');
-                if (btn.classList.contains('active')) {
-                    activeFilters.add(filter);
-                } else {
-                    activeFilters.delete(filter);
-                }
+                if (btn.classList.contains('active')) activeFilters.add(filter);
+                else activeFilters.delete(filter);
                 const allBtn = document.querySelector('[data-filter="all"]');
-                if (activeFilters.size === Object.keys(categoryConfig).length) {
-                    allBtn.classList.add('active');
-                } else {
-                    allBtn.classList.remove('active');
-                }
+                if (activeFilters.size === Object.keys(categoryConfig).length) allBtn.classList.add('active');
+                else allBtn.classList.remove('active');
             }
             markers.forEach(m => {
-                if (activeFilters.has('all') || activeFilters.has(m.category)) {
-                    m.addTo(map);
-                } else {
-                    map.removeLayer(m);
-                }
+                if (activeFilters.has('all') || activeFilters.has(m.category)) m.addTo(map);
+                else map.removeLayer(m);
             });
+            updateStats();
         });
     });
+
+    // Search
+    function doSearch() {
+        const query = document.getElementById('search-input').value.toLowerCase().trim();
+        if (!query) { markers.forEach(m => m.addTo(map)); return; }
+        markers.forEach(m => {
+            const d = m.locationData;
+            const text = (d.name + ' ' + d.address + ' ' + d.detail + ' ' + d.tags.join(' ')).toLowerCase();
+            if (text.includes(query)) { m.addTo(map); map.setView([d.lat, d.lng], 15); m.openPopup(); }
+            else map.removeLayer(m);
+        });
+    }
+    document.getElementById('search-input').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
     </script>
 </body>
 </html>
